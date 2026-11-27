@@ -294,3 +294,76 @@ renderGrid();
 updateBadge();
 
 /* ponytail: no payment backend — checkout is a demo stub. Wire Stripe/Shopify when going live. */
+
+/* ======================================================================
+   Club gate + cinematic reveals
+   ====================================================================== */
+const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+/* Wrap each word of a heading in a masked span, preserving <br> */
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach((k) => {
+      if (k.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        k.textContent.split(/(\s+)/).forEach((tok) => {
+          if (!tok.trim()) { frag.appendChild(document.createTextNode(tok)); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const inner = document.createElement("span"); inner.textContent = tok;
+          inner.style.setProperty("--i", i++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        node.replaceChild(frag, k);
+      } else if (k.nodeName !== "BR" && k.childNodes.length) { walk(k); }
+    });
+  };
+  walk(el);
+}
+
+function revealCards() {
+  if (prefersReduce) return;
+  document.querySelectorAll("#grid .card__media:not(.cin)").forEach((m) => { m.classList.add("cin"); io.observe(m); });
+}
+
+if (!prefersReduce) {
+  document.querySelectorAll("[data-split]").forEach((el) => { splitWords(el); io.observe(el); });
+  revealCards();
+  const _renderGrid = renderGrid;
+  renderGrid = function (f) { _renderGrid(f); revealCards(); };
+}
+
+/* Gate */
+const gate = $("#gate");
+function finishLoader() {
+  $("#gateLoader").classList.add("done");
+  const b = $("#enterBtn"); b.disabled = false; b.classList.add("ready");
+}
+function enterClub() {
+  if (gate.classList.contains("is-leaving")) return;
+  try { sessionStorage.setItem("sur_entered", "1"); } catch {}
+  gate.classList.add("is-leaving");
+  document.documentElement.classList.remove("gate-open");
+  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 320 : 1150);
+}
+function runGate() {
+  document.documentElement.classList.add("gate-open");
+  $("#enterBtn").addEventListener("click", enterClub);
+  if (!prefersReduce) requestAnimationFrame(() => $(".gate__title").classList.add("in"));
+  if (prefersReduce) { $("#gateCount").textContent = "100"; $("#gateBar").style.transform = "scaleX(1)"; finishLoader(); return; }
+  let n = 0;
+  const bar = $("#gateBar"), cnt = $("#gateCount");
+  const t = setInterval(() => {
+    n = Math.min(100, n + Math.random() * 9 + 4);
+    cnt.textContent = Math.floor(n);
+    bar.style.transform = `scaleX(${n / 100})`;
+    if (n >= 100) { clearInterval(t); setTimeout(finishLoader, 180); }
+  }, 72);
+}
+let entered = false;
+try { entered = !!sessionStorage.getItem("sur_entered"); } catch {}
+if (entered) { gate.style.display = "none"; } else { runGate(); }

@@ -11,6 +11,34 @@
 </head>
 <body>
 
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Club entry gate -->
+<section class="gate" id="gate" aria-label="Enter SUR">
+  <div class="gate__wash" aria-hidden="true"></div>
+  <!-- Drop a brand film at assets/intro.mp4 to play it here; the aurora shows until then.
+  <video class="gate__video" autoplay muted loop playsinline><source src="assets/intro.mp4" type="video/mp4"></video> -->
+  <div class="gate__top">
+    <span class="wordmark">SUR<span class="dot">.</span></span>
+    <span class="gate__loc">Est. 34.6&deg;S &middot; Por invitaci&oacute;n</span>
+  </div>
+  <div class="gate__center">
+    <p class="gate__eyebrow">SUR Society &middot; Members of the South</p>
+    <h1 class="gate__title" data-split>Para<br />el Sur.</h1>
+    <p class="gate__sub">A members' house for those who move south. Premium apparel, by invitation only.</p>
+  </div>
+  <div class="gate__bottom">
+    <button class="gate__enter" id="enterBtn" disabled>
+      <span>Enter</span>
+      <svg viewBox="0 0 24 10" aria-hidden="true" width="34"><path d="M0 5h22M18 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+    <div class="gate__loader" id="gateLoader">
+      <span class="gate__count"><i id="gateCount">0</i>&thinsp;/&thinsp;100</span>
+      <span class="gate__bar"><i id="gateBar"></i></span>
+    </div>
+  </div>
+</section>
+
 <a class="skip" href="#shop">Skip to shop</a>
 
 <header class="nav" id="nav">
@@ -34,7 +62,7 @@
     <div class="hero__wash" aria-hidden="true"></div>
     <div class="hero__inner">
       <p class="eyebrow">Identity &amp; Product &middot; 34.6&deg;S 70.7&deg;W</p>
-      <h1 class="hero__title">Para<br />el Sur.</h1>
+      <h1 class="hero__title" data-split>Para<br />el Sur.</h1>
       <p class="hero__lead">Premium athletic and outdoor apparel from the South. Understated, technical, built to be used.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#shop">Shop the collection</a>
@@ -56,7 +84,7 @@
   <section class="depts section" id="departments">
     <div class="section__head reveal">
       <p class="eyebrow eyebrow--dark">4.0 Departments</p>
-      <h2 class="section__title">One identity,<br />three worlds.</h2>
+      <h2 class="section__title" data-split>One identity,<br />three worlds.</h2>
       <p class="section__note">Separated by context and accent only. One grid, one type, three ways to move.</p>
     </div>
     <ol class="depts__list">
@@ -91,7 +119,7 @@
   <section class="shop section" id="shop">
     <div class="section__head reveal">
       <p class="eyebrow">5.0 Product</p>
-      <h2 class="section__title section__title--light">The collection.</h2>
+      <h2 class="section__title section__title--light" data-split>The collection.</h2>
       <div class="shop__filters" id="filters" role="tablist" aria-label="Filter by department">
         <button class="chip" role="tab" aria-selected="true" data-filter="all">All</button>
         <button class="chip" role="tab" aria-selected="false" data-filter="outdoor">Outdoor</button>
@@ -106,7 +134,7 @@
   <section class="about section" id="about">
     <div class="about__head reveal">
       <p class="eyebrow eyebrow--dark">6.1 Positioning</p>
-      <h2 class="section__title">Premium.<br />Athletic.<br />South.</h2>
+      <h2 class="section__title" data-split>Premium.<br />Athletic.<br />South.</h2>
     </div>
     <ol class="about__cols">
       <li class="reveal"><span class="about__num">1</span><h3>Premium</h3><p>Understated, never loud. Quality over everything. Contemporary and international.</p></li>
@@ -118,7 +146,7 @@
   <!-- JOIN -->
   <section class="join section" id="join">
     <div class="join__inner reveal">
-      <h2 class="join__title">Join el Sur.</h2>
+      <h2 class="join__title" data-split>Join el Sur.</h2>
       <p class="join__note">Early access to drops, restocks and field notes from 34.6&deg;S.</p>
       <form class="join__form" id="joinForm" novalidate>
         <label class="sr-only" for="email">Email address</label>
