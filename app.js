@@ -296,46 +296,9 @@ updateBadge();
 /* ponytail: no payment backend — checkout is a demo stub. Wire Stripe/Shopify when going live. */
 
 /* ======================================================================
-   Club gate + cinematic reveals
+   Club gate  (section + image reveals are CSS-only; see styles.css)
    ====================================================================== */
 const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-
-/* Wrap each word of a heading in a masked span, preserving <br> */
-function splitWords(el) {
-  let i = 0;
-  const walk = (node) => {
-    [...node.childNodes].forEach((k) => {
-      if (k.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        k.textContent.split(/(\s+)/).forEach((tok) => {
-          if (!tok.trim()) { frag.appendChild(document.createTextNode(tok)); return; }
-          const w = document.createElement("span"); w.className = "w";
-          const inner = document.createElement("span"); inner.textContent = tok;
-          inner.style.setProperty("--i", i++);
-          w.appendChild(inner); frag.appendChild(w);
-        });
-        node.replaceChild(frag, k);
-      } else if (k.nodeName !== "BR" && k.childNodes.length) { walk(k); }
-    });
-  };
-  walk(el);
-}
-
-function revealCards() {
-  if (prefersReduce) return;
-  document.querySelectorAll("#grid .card__media:not(.cin)").forEach((m) => { m.classList.add("cin"); io.observe(m); });
-}
-
-if (!prefersReduce) {
-  document.querySelectorAll("[data-split]").forEach((el) => { splitWords(el); io.observe(el); });
-  revealCards();
-  const _renderGrid = renderGrid;
-  renderGrid = function (f) { _renderGrid(f); revealCards(); };
-}
 
 /* Gate */
 const gate = $("#gate");
