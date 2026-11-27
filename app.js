@@ -3,7 +3,15 @@
 
 /* ---------- Catalog (from SUR Brand Book §5) ---------- */
 const PRODUCTS = [
+  { id: "out-01", name: "Featherfinch Shell", dept: "outdoor", ref: "OUT-01", price: 172,
+    img: "assets/jacket.webp", imgpos: "center 38%",
+    meta: "Washed black, aurora print, full-zip", sil: "hoodie", sizes: ["XS","S","M","L","XL"],
+    base: "#17191e", logo: "rgba(242,238,230,0.82)",
+    studio: ["#eceae3","#dcd6ca"], wash: [[0,"rgba(150,120,205,0.3)"],[0.5,"rgba(92,122,192,0.18)"],[1,"rgba(92,122,192,0)"]],
+    desc: "Featherfinch packable shell in washed black with a full aurora print across the body. Ripstop hood and panels, zip hand pockets and bonded seams. Para el Sur." },
+
   { id: "clb-01", name: "Everyday Tee", dept: "club", ref: "CLB-01", price: 68,
+    img: "assets/everyday-tee.webp",
     meta: "Washed olive, smoke print", sil: "tee", sizes: ["XS","S","M","L","XL"],
     base: "#3d4a31", logo: "rgba(242,238,230,0.85)",
     studio: ["#efece4","#ddd8cc"], wash: [[0,"rgba(214,218,196,0.34)"],[0.45,"rgba(120,135,96,0.16)"],[1,"rgba(120,135,96,0)"]],
@@ -12,16 +20,18 @@ const PRODUCTS = [
   { id: "clb-04", name: "Por el Sur Hoodie", dept: "club", ref: "CLB-04", price: 185,
     meta: "Washed black, ripstop panels", sil: "hoodie", sizes: ["XS","S","M","L","XL"],
     base: "#1b1f26", logo: "rgba(242,238,230,0.82)",
-    studio: ["#3d424b","#252931"], wash: [[0,"rgba(165,176,192,0.30)"],[0.5,"rgba(74,82,94,0.16)"],[1,"rgba(74,82,94,0)"]],
+    studio: ["#eceae3","#dcd6ca"], wash: [[0,"rgba(120,132,150,0.26)"],[0.5,"rgba(60,66,76,0.14)"],[1,"rgba(60,66,76,0)"]],
     desc: "Heavyweight washed-black hoodie with ripstop shoulder and side panels. The flagship Club piece, quiet in colour and loud in construction." },
 
   { id: "prf-02", name: "MothTech Performance Tee", dept: "performance", ref: "PRF-02", price: 92,
+    img: "assets/mothtech-tee.png",
     meta: "Black, aurora wash, mesh panels", sil: "tee", sizes: ["XS","S","M","L","XL"],
     base: "#141620", logo: "rgba(242,238,230,0.82)",
     studio: ["#d9dadd","#c7c8cc"], wash: [[0,"rgba(150,120,205,0.36)"],[0.5,"rgba(92,122,192,0.22)"],[1,"rgba(92,122,192,0)"]],
     desc: "Sublimated aurora wash on a lightweight MothTech body with laser-bonded mesh at the back and underarms. Moves fast, dries faster." },
 
   { id: "prf-05", name: "Training Shorts", dept: "performance", ref: "PRF-05", price: 78,
+    img: "assets/training-shorts.webp",
     meta: "Black, smoke print, 2-in-1", sil: "shorts", sizes: ["XS","S","M","L","XL"],
     base: "#16181d", logo: "rgba(242,238,230,0.8)",
     studio: ["#d9dadd","#c7c8cc"], wash: [[0,"rgba(156,162,172,0.24)"],[0.55,"rgba(70,76,86,0.12)"],[1,"rgba(70,76,86,0)"]],
@@ -34,6 +44,7 @@ const PRODUCTS = [
     desc: "Sun-blocking long sleeve with UPF 50+ and a gradient mountain print rising from the hem. Made for long, bright days above the tree line." },
 
   { id: "acc-01", name: "Mesh Running Cap", dept: "outdoor", ref: "ACC-01", price: 54,
+    img: "assets/running-cap.webp",
     meta: "Washed olive, five-panel, mesh", sil: "cap", sizes: ["One size"],
     base: "#3d4a31", logo: "rgba(242,238,230,0.85)", washPos: [0.5, 0.4],
     studio: ["#efece4","#ddd8cc"], wash: [[0,"rgba(214,218,196,0.32)"],[0.5,"rgba(120,135,96,0.14)"],[1,"rgba(120,135,96,0)"]],
@@ -93,6 +104,11 @@ function garment(p, uid) {
   </svg>`;
 }
 
+function media(p, uid) {
+  if (p.img) return `<img class="pimg" src="${p.img}" alt="${p.name}" loading="lazy"${p.imgpos ? ` style="object-position:${p.imgpos}"` : ""}>`;
+  return garment(p, uid);
+}
+
 /* ---------- Helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const money = (n) => "$" + n;
@@ -110,17 +126,17 @@ function productCard(p) {
     <div class="card__media" role="button" tabindex="0" aria-label="View ${p.name}">
       <span class="card__cat">${DEPT_LABEL[p.dept]}</span>
       <span class="card__ref">${p.ref}</span>
-      ${garment(p, uid)}
+      ${media(p, uid)}
       <span class="card__add">Quick view</span>
     </div>
     <div class="card__info">
       <div><h3 class="card__name">${p.name}</h3><p class="card__meta">${p.meta}</p></div>
       <span class="card__price">${money(p.price)}</span>
     </div>`;
-  const media = $(".card__media", el);
+  const mediaEl = $(".card__media", el);
   const open = () => openQuickView(p.id);
-  media.addEventListener("click", open);
-  media.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  mediaEl.addEventListener("click", open);
+  mediaEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   return el;
 }
 
@@ -208,7 +224,7 @@ function renderCart() {
   const items = cart.map((i) => {
     const p = PRODUCTS.find((x) => x.id === i.id);
     return `<div class="citem">
-      <div class="citem__media">${garment(p, "c" + uidSeq++)}</div>
+      <div class="citem__media">${media(p, "c" + uidSeq++)}</div>
       <div>
         <p class="citem__name">${p.name}</p>
         <p class="citem__meta">Size ${i.size} &middot; ${p.ref}</p>
@@ -245,7 +261,7 @@ function openQuickView(id) {
   let size = p.sizes[0];
   const body = $("#drawerBody");
   body.innerHTML = `
-    <div class="qv__media">${garment(p, "q" + uidSeq++)}</div>
+    <div class="qv__media">${media(p, "q" + uidSeq++)}</div>
     <p class="qv__cat" style="--qvdept:${DEPT_COLOR[p.dept]}">${DEPT_LABEL[p.dept]} &middot; ${p.ref}</p>
     <h3 class="qv__name">${p.name}</h3>
     <p class="qv__price">${money(p.price)}</p>

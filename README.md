@@ -8,7 +8,7 @@ A static storefront: no build step, no backend. Open `index.html` or host the fo
 
 - `index.html` / `styles.css` / `app.js` — vanilla, three files.
 - [Satoshi](https://www.fontshare.com/fonts/satoshi) (the brand typeface) via Fontshare.
-- Cart state in `localStorage`. Product imagery is CSS/SVG art generated from the brand's washes, so there are no image assets to manage.
+- Cart state in `localStorage`. Product photos live in `assets/`; any product without a photo falls back to generated CSS/SVG garment art (set a product's `img` in `app.js` to swap art for a photo).
 
 ## Design
 
