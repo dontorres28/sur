@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SUR. — Para el Sur</title>
+<meta name="description" content="SUR. Premium athletic and outdoor apparel from the South. Built to be used." />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip" href="#shop">Skip to shop</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="wordmark" href="#top" aria-label="SUR. home">SUR<span class="dot">.</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#departments">Departments</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      Cart<span class="cart-btn__count" id="cartCount" data-empty="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO — one idea: who this is for -->
+  <section class="hero">
+    <div class="hero__wash" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow">Identity &amp; Product &middot; 34.6&deg;S 70.7&deg;W</p>
+      <h1 class="hero__title">Para<br />el Sur.</h1>
+      <p class="hero__lead">Premium athletic and outdoor apparel from the South. Understated, technical, built to be used.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#shop">Shop the collection</a>
+        <a class="btn btn--ghost" href="#departments">Explore departments</a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Para el Sur</span><span class="sep">&mdash;</span><span>Outdoor</span><span class="sep">&mdash;</span><span>Performance</span><span class="sep">&mdash;</span><span>Club</span><span class="sep">&mdash;</span><span>34.6&deg;S 70.7&deg;W</span><span class="sep">&mdash;</span>
+      <span>Para el Sur</span><span class="sep">&mdash;</span><span>Outdoor</span><span class="sep">&mdash;</span><span>Performance</span><span class="sep">&mdash;</span><span>Club</span><span class="sep">&mdash;</span><span>34.6&deg;S 70.7&deg;W</span><span class="sep">&mdash;</span>
+    </div>
+  </div>
+
+  <!-- DEPARTMENTS — one idea: three worlds -->
+  <section class="depts section" id="departments">
+    <div class="section__head reveal">
+      <p class="eyebrow eyebrow--dark">4.0 Departments</p>
+      <h2 class="section__title">One identity,<br />three worlds.</h2>
+      <p class="section__note">Separated by context and accent only. One grid, one type, three ways to move.</p>
+    </div>
+    <ol class="depts__list">
+      <li class="dept reveal" data-dept="outdoor">
+        <span class="dept__num">1</span>
+        <div class="dept__body">
+          <h3 class="dept__name">Outdoor</h3>
+          <p class="dept__desc">Exploration, endurance and outdoor activities.</p>
+        </div>
+        <span class="dept__tag">Accent / Glacier</span>
+      </li>
+      <li class="dept reveal" data-dept="performance">
+        <span class="dept__num">2</span>
+        <div class="dept__body">
+          <h3 class="dept__name">Performance</h3>
+          <p class="dept__desc">Technical apparel, training and competition.</p>
+        </div>
+        <span class="dept__tag">Accent / Sage</span>
+      </li>
+      <li class="dept reveal" data-dept="club">
+        <span class="dept__num">3</span>
+        <div class="dept__body">
+          <h3 class="dept__name">Club</h3>
+          <p class="dept__desc">Lifestyle, community and everyday apparel.</p>
+        </div>
+        <span class="dept__tag">Accent / Natural</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SHOP — one idea: the collection -->
+  <section class="shop section" id="shop">
+    <div class="section__head reveal">
+      <p class="eyebrow">5.0 Product</p>
+      <h2 class="section__title section__title--light">The collection.</h2>
+      <div class="shop__filters" id="filters" role="tablist" aria-label="Filter by department">
+        <button class="chip" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="outdoor">Outdoor</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="performance">Performance</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="club">Club</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"><!-- products injected --></div>
+  </section>
+
+  <!-- ABOUT — one idea: positioning -->
+  <section class="about section" id="about">
+    <div class="about__head reveal">
+      <p class="eyebrow eyebrow--dark">6.1 Positioning</p>
+      <h2 class="section__title">Premium.<br />Athletic.<br />South.</h2>
+    </div>
+    <ol class="about__cols">
+      <li class="reveal"><span class="about__num">1</span><h3>Premium</h3><p>Understated, never loud. Quality over everything. Contemporary and international.</p></li>
+      <li class="reveal"><span class="about__num">2</span><h3>Athletic</h3><p>Movement over pose. Sporting storytelling, technical and experimental. Built to be used.</p></li>
+      <li class="reveal"><span class="about__num">3</span><h3>South</h3><p>South American origin, community-driven, with global ambition. Welcoming to all levels.</p></li>
+    </ol>
+  </section>
+
+  <!-- JOIN -->
+  <section class="join section" id="join">
+    <div class="join__inner reveal">
+      <h2 class="join__title">Join el Sur.</h2>
+      <p class="join__note">Early access to drops, restocks and field notes from 34.6&deg;S.</p>
+      <form class="join__form" id="joinForm" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required />
+        <button class="btn btn--primary" type="submit">Subscribe</button>
+      </form>
+      <p class="join__msg" id="joinMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <a class="wordmark wordmark--lg" href="#top" aria-label="SUR. home">SUR<span class="dot">.</span></a>
+    <svg class="foot__mark" viewBox="0 0 48 20" aria-hidden="true"><path d="M2 18 L14 5 L21 13 L31 3 L46 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </div>
+  <div class="foot__grid">
+    <div><span class="foot__h">Departments</span><a href="#shop">Outdoor</a><a href="#shop">Performance</a><a href="#shop">Club</a></div>
+    <div><span class="foot__h">Help</span><a href="#shop">Sizing</a><a href="#shop">Shipping</a><a href="#shop">Returns</a></div>
+    <div><span class="foot__h">Studio</span><a href="#about">Para el Sur</a><a href="#about">Positioning</a><a href="#join">Newsletter</a></div>
+  </div>
+  <div class="foot__base">
+    <span>SUR.&reg; Brand Book &copy; 2026</span>
+    <span>34.6&deg;S &middot; 70.7&deg;W</span>
+  </div>
+</footer>
+
+<!-- Drawer (reused for cart + quick view) -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Panel" hidden>
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="drawerTitle">Cart</h2>
+    <button class="drawer__close" id="drawerClose" aria-label="Close panel">Close</button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<script src="app.js" defer></script>
+</body>
+</html>
