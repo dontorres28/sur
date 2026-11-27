@@ -424,7 +424,7 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   animation: gateDrift 20s ease-in-out infinite alternate;
 }
 @keyframes gateDrift { to { transform: translate3d(2%, -3%, 0) scale(1.08); } }
-.gate > *:not(.gate__wash):not(.gate__video) { position: relative; z-index: 1; }
+.gate > *:not(.gate__wash):not(.gate__video):not(.gate__mono) { position: relative; z-index: 1; }
 
 .gate__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .gate__loc { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); }
@@ -488,3 +488,11 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 .about__script { font-size: clamp(2rem, 4.5vw, 3.4rem); margin: 28px 0 0; color: var(--sky); opacity: 0.92; }
 .foot__brand { display: flex; flex-direction: column; gap: 6px; }
 .foot__script { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; color: var(--ink-soft); }
+
+/* Real monogram usages */
+.foot__mark { width: 74px; height: auto; opacity: 0.6; }
+.gate__mono {
+  position: absolute; z-index: 0; right: -4%; bottom: 4%; width: min(46vw, 620px); height: auto;
+  opacity: 0.05; pointer-events: none;
+}
+@media (max-width: 700px) { .gate__mono { width: 80vw; bottom: 32%; opacity: 0.045; } }
