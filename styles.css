@@ -482,3 +482,9 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   .gate__bottom { flex-direction: column; align-items: stretch; }
   .gate__loader { align-items: flex-start; }
 }
+
+/* "Para el Sur." signature script */
+.script { font-family: "Sacramento", "Satoshi", cursive; font-weight: 400; letter-spacing: 0.01em; line-height: 1; color: var(--sky); }
+.about__script { font-size: clamp(2rem, 4.5vw, 3.4rem); margin: 28px 0 0; color: var(--sky); opacity: 0.92; }
+.foot__brand { display: flex; flex-direction: column; gap: 6px; }
+.foot__script { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; color: var(--ink-soft); }
