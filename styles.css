@@ -124,13 +124,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 }
 .nav__links a:hover::after { transform: scaleX(1); }
 
-.wordmark {
-  font-weight: 900; font-size: 24px; letter-spacing: -0.04em;
-  transform: skewX(-7deg); transform-origin: left; /* echoes the slanted wordmark */
-  display: inline-block;
-}
-.wordmark .dot { color: var(--sky); }
-.wordmark--lg { font-size: clamp(56px, 12vw, 120px); }
+.wordmark { font-size: 23px; line-height: 0; display: inline-block; }
+.wordmark__img { display: block; height: 0.82em; width: auto; }
+.wordmark--lg { font-size: clamp(58px, 12vw, 124px); }
 
 .cart-btn {
   justify-self: end; display: inline-flex; align-items: center; gap: 8px;
