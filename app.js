@@ -18,6 +18,7 @@ const PRODUCTS = [
     desc: "Garment-dyed everyday staple in a soft washed olive, finished with a low-contrast smoke print. Relaxed, boxy, built to be worn into the ground." },
 
   { id: "clb-04", name: "Por el Sur Hoodie", dept: "club", ref: "CLB-04", price: 185,
+    img: "assets/hoodie.webp",
     meta: "Washed black, ripstop panels", sil: "hoodie", sizes: ["XS","S","M","L","XL"],
     base: "#1b1f26", logo: "rgba(242,238,230,0.82)",
     studio: ["#eceae3","#dcd6ca"], wash: [[0,"rgba(120,132,150,0.26)"],[0.5,"rgba(60,66,76,0.14)"],[1,"rgba(60,66,76,0)"]],
