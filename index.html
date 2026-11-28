@@ -17,37 +17,14 @@
 
 <div class="grain" aria-hidden="true"></div>
 
-<!-- Intro gate: B&W grainy film, 0-100% counter, then a lock opens and zooms in -->
-<section class="gate" id="gate" aria-label="Entering SUR">
-  <video class="gate__video" id="gateVideo" autoplay muted playsinline preload="auto">
-    <source src="assets/intro.mp4" type="video/mp4" />
-  </video>
-  <div class="gate__grain" aria-hidden="true"></div>
-  <span class="wordmark gate__wordmark"><img class="wordmark__img" src="assets/wordmark-white.png" alt="SUR." /></span>
-  <div class="gate__hud">
-    <div class="gate__counter" id="gateCounter" aria-hidden="true">
-      <span class="digit digit--lead" id="digH"><span class="digit__strip" id="odoH"><i>0</i><i>1</i></span></span>
-      <span class="digit"><span class="digit__strip" id="odoT"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span>
-      <span class="digit"><span class="digit__strip" id="odoO"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></span>
-      <b>%</b>
-    </div>
-    <svg class="gate__lock" id="gateLock" viewBox="0 0 64 82" aria-hidden="true">
-      <path class="gate__shackle" d="M20 38 V26 a12 12 0 0 1 24 0 V38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-      <rect x="12" y="38" width="40" height="36" rx="8" fill="currentColor" />
-      <circle cx="32" cy="53" r="5" fill="#0a0c0f" />
-      <rect x="29.6" y="55" width="4.8" height="10" rx="2.4" fill="#0a0c0f" />
-    </svg>
-    <svg class="gate__check" id="gateCheck" viewBox="0 0 64 64" aria-hidden="true">
-      <path class="gate__checkpath" d="M15 34 L27 46 L49 20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </div>
-</section>
-
 <a class="skip" href="#shop">Skip to shop</a>
 
-<header class="nav" id="nav">
+<header class="nav nav--bare" id="nav">
   <div class="nav__inner">
-    <a class="wordmark" href="#top" aria-label="SUR. home"><img class="wordmark__img" src="assets/wordmark-black.png" alt="SUR." /></a>
+    <a class="navlogo" id="navLogo" href="#top" aria-label="SUR. home">
+      <img class="navlogo__w" id="navLogoW" src="assets/wordmark-white.png" alt="SUR." />
+      <img class="navlogo__b" id="navLogoB" src="assets/wordmark-black.png" alt="" aria-hidden="true" />
+    </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#departments">Departments</a>
       <a href="#shop">Shop</a>
@@ -60,6 +37,14 @@
 </header>
 
 <main id="top">
+
+  <!-- INTRO — grainy film; the logo docks into the nav on scroll -->
+  <section class="intro" id="intro" aria-label="SUR.">
+    <video class="intro__video" id="introVideo" autoplay muted loop playsinline preload="auto">
+      <source src="assets/intro.mp4" type="video/mp4" />
+    </video>
+    <div class="intro__grain" aria-hidden="true"></div>
+  </section>
 
   <!-- HERO — one idea: who this is for -->
   <section class="hero">

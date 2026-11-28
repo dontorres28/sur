@@ -298,54 +298,43 @@ updateBadge();
 /* ponytail: no payment backend — checkout is a demo stub. Wire Stripe/Shopify when going live. */
 
 /* ======================================================================
-   Club gate  (section + image reveals are CSS-only; see styles.css)
+   Intro: the nav logo starts large over the film, then shrinks and docks
+   into the nav bar as you scroll. (CSS film look lives in styles.css.)
    ====================================================================== */
 const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Gate: 8s B&W film with a rolling 0–100% counter, then a lock that
-   springs open and turns into a checkmark, then zooms into the store. */
-const gate = $("#gate");
-const GATE_MS = 8000;
-const odoO = $("#odoO"), odoT = $("#odoT"), odoH = $("#odoH"), digH = $("#digH");
-
-/* Odometer: ones roll continuously, tens step up, hundreds reveal at 100 */
-function setOdometer(v) {
-  if (odoO) odoO.style.transform = `translateY(${-(v % 10)}em)`;
-  if (odoT) odoT.style.transform = `translateY(${-Math.floor(v / 10)}em)`;
-  if (v >= 100 && digH) { digH.classList.add("on"); odoH.style.transform = "translateY(-1em)"; }
+const nav = $("#nav"), navLogo = $("#navLogo"), navLogoW = $("#navLogoW"), navLogoB = $("#navLogoB");
+let L = { w: 1, cx: 0, cy: 0 };
+function measureLogo() {
+  if (!navLogo) return;
+  const w = navLogo.offsetWidth || 1;          // layout width, ignores transforms
+  navLogo.style.transform = "none";
+  const r = navLogo.getBoundingClientRect();
+  L = { w, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
 }
-function endGate() {
-  gate.classList.add("is-zooming");
-  document.documentElement.classList.remove("gate-open");
-  try { sessionStorage.setItem("sur_entered", "1"); } catch {}
-  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 200 : 980);
+function dockFrame() {
+  const y = window.scrollY || document.documentElement.scrollTop || 0;
+  const dock = window.innerHeight * 0.8;
+  const p = Math.min(1, Math.max(0, y / dock));          // 0 = big & centred, 1 = docked
+  const targetW = Math.min(window.innerWidth * 0.52, 560);
+  const F = Math.max(1, targetW / L.w);
+  const tx = (window.innerWidth / 2 - L.cx) * (1 - p);
+  const ty = (window.innerHeight * 0.46 - L.cy) * (1 - p);
+  const s = 1 + (F - 1) * (1 - p);
+  navLogo.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
+  navLogoW.style.opacity = (1 - p).toFixed(3);
+  navLogoB.style.opacity = p.toFixed(3);
+  nav.classList.toggle("nav--bare", p < 0.4);
+  requestAnimationFrame(dockFrame);
 }
-function unlock() {
-  $("#gateCounter").style.display = "none";
-  gate.classList.add("is-locked");                               // lock materializes
-  if (prefersReduce) { gate.classList.add("is-unlocked", "is-success"); endGate(); return; }
-  setTimeout(() => gate.classList.add("is-unlocked"), 320);      // shackle springs open (overshoot)
-  setTimeout(() => gate.classList.add("is-success"), 860);       // lock -> checkmark
-  setTimeout(endGate, 1360);                                     // then zoom in
+if (navLogo) {
+  const introVid = $("#introVideo");
+  if (introVid) introVid.play().catch(() => {});
+  measureLogo();
+  addEventListener("resize", measureLogo);
+  addEventListener("load", measureLogo);       // re-measure once the logo image is loaded
+  requestAnimationFrame(dockFrame);
 }
-function runGate() {
-  document.documentElement.classList.add("gate-open");
-  const v = $("#gateVideo");
-  if (v) v.play().catch(() => {});
-  if (prefersReduce) { setOdometer(100); unlock(); return; }
-  let start = null;
-  const tick = (t) => {
-    if (start === null) start = t;
-    const p = Math.min(1, (t - start) / GATE_MS);
-    setOdometer(p * 100);
-    if (p < 1) requestAnimationFrame(tick);
-    else { setOdometer(100); setTimeout(unlock, 260); }          // brief hold on 100, then lock
-  };
-  requestAnimationFrame(tick);
-}
-let entered = false;
-try { entered = !!sessionStorage.getItem("sur_entered"); } catch {}
-if (entered) { gate.style.display = "none"; } else { runGate(); }
 
 /* ---------- Smooth inertia scroll (Valerian/Morrow feel) ---------- */
 if (!prefersReduce && window.Lenis) {
