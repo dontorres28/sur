@@ -317,15 +317,15 @@ function endGate() {
   gate.classList.add("is-zooming");
   document.documentElement.classList.remove("gate-open");
   try { sessionStorage.setItem("sur_entered", "1"); } catch {}
-  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 200 : 1200);
+  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 200 : 980);
 }
 function unlock() {
   $("#gateCounter").style.display = "none";
   gate.classList.add("is-locked");                               // lock materializes
   if (prefersReduce) { gate.classList.add("is-unlocked", "is-success"); endGate(); return; }
-  setTimeout(() => gate.classList.add("is-unlocked"), 520);      // shackle springs open (overshoot)
-  setTimeout(() => gate.classList.add("is-success"), 1480);      // lock -> checkmark
-  setTimeout(endGate, 2180);                                     // then zoom in
+  setTimeout(() => gate.classList.add("is-unlocked"), 320);      // shackle springs open (overshoot)
+  setTimeout(() => gate.classList.add("is-success"), 860);       // lock -> checkmark
+  setTimeout(endGate, 1360);                                     // then zoom in
 }
 function runGate() {
   document.documentElement.classList.add("gate-open");
@@ -338,7 +338,7 @@ function runGate() {
     const p = Math.min(1, (t - start) / GATE_MS);
     setOdometer(p * 100);
     if (p < 1) requestAnimationFrame(tick);
-    else { setOdometer(100); setTimeout(unlock, 450); }          // hold on 100, then lock
+    else { setOdometer(100); setTimeout(unlock, 260); }          // brief hold on 100, then lock
   };
   requestAnimationFrame(tick);
 }
