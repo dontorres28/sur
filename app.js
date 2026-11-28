@@ -39,6 +39,7 @@ const PRODUCTS = [
     desc: "Two-in-one training short with a bonded liner and laser-cut vents. Smoke-print shell, zero rattle, nothing to think about once you start." },
 
   { id: "prf-03", name: "UV Performance LS", dept: "outdoor", ref: "PRF-03", price: 110,
+    img: "assets/uv-ls.webp",
     meta: "White, mountain print, UPF 50+", sil: "longsleeve", sizes: ["XS","S","M","L","XL"],
     base: "#e9eaec", logo: "rgba(40,46,54,0.9)", washPos: [0.5, 0.86],
     studio: ["#f1efe9","#e2ddd2"], wash: [[0,"rgba(70,82,100,0.34)"],[0.5,"rgba(110,120,136,0.14)"],[1,"rgba(110,120,136,0)"]],
