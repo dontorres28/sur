@@ -301,10 +301,18 @@ updateBadge();
    ====================================================================== */
 const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Gate: 8s B&W film with a 0–100% counter, then a lock opens and zooms in */
+/* Gate: 8s B&W film with a rolling 0–100% counter, then a lock that
+   springs open and turns into a checkmark, then zooms into the store. */
 const gate = $("#gate");
 const GATE_MS = 8000;
+const odoO = $("#odoO"), odoT = $("#odoT"), odoH = $("#odoH"), digH = $("#digH");
 
+/* Odometer: ones roll continuously, tens step up, hundreds reveal at 100 */
+function setOdometer(v) {
+  if (odoO) odoO.style.transform = `translateY(${-(v % 10)}em)`;
+  if (odoT) odoT.style.transform = `translateY(${-Math.floor(v / 10)}em)`;
+  if (v >= 100 && digH) { digH.classList.add("on"); odoH.style.transform = "translateY(-1em)"; }
+}
 function endGate() {
   gate.classList.add("is-zooming");
   document.documentElement.classList.remove("gate-open");
@@ -313,22 +321,24 @@ function endGate() {
 }
 function unlock() {
   $("#gateCounter").style.display = "none";
-  gate.classList.add("is-locked");                 // lock materializes
-  if (prefersReduce) { gate.classList.add("is-unlocked"); endGate(); return; }
-  setTimeout(() => gate.classList.add("is-unlocked"), 520);   // shackle springs open + pop
-  setTimeout(endGate, 1360);                                   // then zoom in
+  gate.classList.add("is-locked");                               // lock materializes
+  if (prefersReduce) { gate.classList.add("is-unlocked", "is-success"); endGate(); return; }
+  setTimeout(() => gate.classList.add("is-unlocked"), 520);      // shackle springs open (overshoot)
+  setTimeout(() => gate.classList.add("is-success"), 1480);      // lock -> checkmark
+  setTimeout(endGate, 2180);                                     // then zoom in
 }
 function runGate() {
   document.documentElement.classList.add("gate-open");
-  const num = $("#gateNum"), v = $("#gateVideo");
+  const v = $("#gateVideo");
   if (v) v.play().catch(() => {});
-  if (prefersReduce) { num.textContent = "100"; unlock(); return; }
+  if (prefersReduce) { setOdometer(100); unlock(); return; }
   let start = null;
   const tick = (t) => {
     if (start === null) start = t;
     const p = Math.min(1, (t - start) / GATE_MS);
-    num.textContent = Math.round(p * 100);
-    if (p < 1) requestAnimationFrame(tick); else unlock();
+    setOdometer(p * 100);
+    if (p < 1) requestAnimationFrame(tick);
+    else { setOdometer(100); setTimeout(unlock, 450); }          // hold on 100, then lock
   };
   requestAnimationFrame(tick);
 }

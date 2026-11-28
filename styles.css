@@ -513,8 +513,17 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 .gate__wordmark { position: absolute; top: clamp(22px, 4vw, 44px); left: clamp(24px, 6vw, 80px); z-index: 2; font-size: 22px; line-height: 0; }
 .gate__wordmark .wordmark__img { height: 20px; }
 .gate__hud { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; }
-.gate__counter { display: flex; align-items: flex-start; font-weight: 900; font-size: clamp(4.5rem, 16vw, 13rem); line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #f2eee6; text-shadow: 0 2px 40px rgba(0,0,0,0.5); }
+.gate__hud > * { grid-area: 1 / 1; }  /* stack counter, lock, check in one centred cell */
+.gate__counter { display: flex; align-items: flex-start; font-weight: 900; font-size: clamp(4.5rem, 16vw, 13rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #f2eee6; text-shadow: 0 2px 40px rgba(0,0,0,0.5); }
 .gate__counter b { font-weight: 700; font-size: 0.3em; margin: 0.3em 0 0 0.08em; opacity: 0.7; }
+/* Odometer digits (numbers roll/turn as they climb) */
+.digit { display: inline-block; height: 1em; overflow: hidden; }
+.digit__strip { display: block; will-change: transform; }
+.digit__strip i { display: block; height: 1em; line-height: 1; font-style: normal; text-align: center; }
+#odoT { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }  /* tens roll up */
+#odoH { transition: transform 300ms var(--ease-out); }
+.digit--lead { width: 0; opacity: 0; transition: width 320ms var(--ease-out), opacity 260ms ease; }
+.digit--lead.on { width: 0.62em; opacity: 1; }
 .gate__lock { display: none; width: clamp(66px, 11vw, 104px); height: auto; color: #f2eee6; filter: drop-shadow(0 6px 30px rgba(0,0,0,0.5)); }
 /* Lock materializes (HIG: from scale 0.82, never from nothing) */
 @keyframes lockIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
@@ -537,6 +546,14 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   transform: translate(44px, 38px) rotate(40deg) translate(-44px, -38px);
   animation: shackleOpen 860ms linear both;
 }
+/* Lock morphs into a checkmark (positive feedback) */
+.gate__check { display: none; width: clamp(60px, 10vw, 96px); height: auto; color: var(--sky); filter: drop-shadow(0 6px 30px rgba(0,0,0,0.5)); }
+.gate__checkpath { stroke-dasharray: 64; stroke-dashoffset: 64; }
+.gate.is-success .gate__lock { opacity: 0; transform: scale(0.72); transition: opacity 300ms ease, transform 360ms var(--ease-out); pointer-events: none; }
+.gate.is-success .gate__check { display: block; animation: checkPop 460ms cubic-bezier(0.34, 1.5, 0.5, 1) both; }
+.gate.is-success .gate__checkpath { animation: checkDraw 420ms var(--ease-out) 70ms both; }
+@keyframes checkPop { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes checkDraw { to { stroke-dashoffset: 0; } }
 .gate.is-zooming {
   transform: scale(2.7); opacity: 0; filter: blur(7px); pointer-events: none;
   transition: transform 1150ms cubic-bezier(0.66,0,0.84,0), opacity 1000ms ease-in, filter 1000ms ease-in;
@@ -547,4 +564,6 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   .gate__shackle { transition: none; }
   .gate.is-unlocked .gate__shackle { animation: none; }
   .gate.is-locked .gate__lock, .gate.is-unlocked .gate__lock { animation: none; }
+  .gate.is-success .gate__check { animation: none; }
+  .gate.is-success .gate__checkpath { animation: none; stroke-dashoffset: 0; }
 }
