@@ -346,3 +346,16 @@ function runGate() {
 let entered = false;
 try { entered = !!sessionStorage.getItem("sur_entered"); } catch {}
 if (entered) { gate.style.display = "none"; } else { runGate(); }
+
+/* ---------- Smooth inertia scroll (Valerian/Morrow feel) ---------- */
+if (!prefersReduce && window.Lenis) {
+  const lenis = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href");
+      if (id.length > 1) { const el = document.querySelector(id); if (el) { e.preventDefault(); lenis.scrollTo(el); } }
+    });
+  });
+}
