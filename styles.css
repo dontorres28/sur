@@ -13,9 +13,9 @@
   --black:   #0a0c0f;
   --sky:     #6fa8dc; /* the single accent, used selectively */
 
-  /* Roles — light theme */
-  --bg:        #f6f4ef;   /* warm near-white */
-  --bg-2:      #ece7dd;   /* sand, secondary surfaces */
+  /* Roles — light theme (from brand palette 2.1) */
+  --bg:        var(--natural);  /* #f2eee6 */
+  --bg-2:      var(--sand);     /* #e6e0d4 */
   --ink:       #15181c;   /* near-black graphite */
   --ink-soft:  #52585f;
   --ink-mute:  #9a9ea5;
@@ -105,7 +105,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 /* ---- Nav (translucent, scrolls under) ---- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(246,244,239,0.72);
+  background: rgba(242,238,230,0.72);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--line-soft);
@@ -291,7 +291,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .join__form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
 .join__form input {
   flex: 1; padding: 14px 18px; font-size: 15px; color: var(--ink);
-  background: #fffefb; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: #fbf8f1; border: 1px solid var(--line); border-radius: var(--r-md);
   transition: border-color 180ms ease, background 180ms ease;
 }
 .join__form input::placeholder { color: var(--ink-mute); }
@@ -320,7 +320,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .drawer {
   position: fixed; z-index: 61; top: 0; right: 0; height: 100dvh;
   width: min(440px, 92vw); display: flex; flex-direction: column;
-  background: rgba(247,245,240,0.9);
+  background: rgba(242,238,230,0.92);
   backdrop-filter: blur(26px) saturate(140%); -webkit-backdrop-filter: blur(26px) saturate(140%);
   border-left: 1px solid var(--line);
   box-shadow: -30px 0 80px -30px rgba(20,24,30,0.3);
@@ -383,7 +383,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 
 @media (prefers-reduced-transparency: reduce) {
   .nav { background: var(--bg); backdrop-filter: none; }
-  .drawer { background: #f3f0ea; backdrop-filter: none; }
+  .drawer { background: #eae4d8; backdrop-filter: none; }
   .card__cat, .card__ref { background: var(--graphite); backdrop-filter: none; }
 }
 
