@@ -322,8 +322,9 @@ function dockFrame() {
   const ty = (window.innerHeight * 0.46 - L.cy) * (1 - p);
   const s = 1 + (F - 1) * (1 - p);
   navLogo.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
-  navLogoW.style.opacity = (1 - p).toFixed(3);
-  navLogoB.style.opacity = p.toFixed(3);
+  const docked = p >= 0.82;                // crisp flip: white over the film, black only in the nav
+  navLogoW.style.opacity = docked ? "0" : "1";
+  navLogoB.style.opacity = docked ? "1" : "0";
   nav.classList.toggle("nav--bare", p < 0.4);
   requestAnimationFrame(dockFrame);
 }
