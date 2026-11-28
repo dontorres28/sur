@@ -522,10 +522,21 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 @keyframes lockPop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
 .gate.is-locked .gate__lock { display: block; animation: lockIn 360ms var(--ease-out) both; }
 .gate.is-unlocked .gate__lock { animation: lockPop 440ms var(--ease-out); }
-/* Shackle springs open with a slight overshoot (HIG: momentum interactions get bounce) */
-.gate__shackle { transform-box: view-box; transition: transform 560ms cubic-bezier(0.34, 1.46, 0.5, 1); }
-/* pivot baked in around the right hinge (44,38) so it works without transform-origin */
-.gate.is-unlocked .gate__shackle { transform: translate(44px, 38px) rotate(40deg) translate(-44px, -38px); }
+/* Shackle springs open with a bouncy, damped overshoot (HIG: momentum = spring).
+   Pivot baked in around the right hinge (44,38) so it works without transform-origin. */
+@keyframes shackleOpen {
+  0%   { transform: translate(44px,38px) rotate(0deg)  translate(-44px,-38px); }
+  48%  { transform: translate(44px,38px) rotate(52deg) translate(-44px,-38px); }
+  66%  { transform: translate(44px,38px) rotate(31deg) translate(-44px,-38px); }
+  80%  { transform: translate(44px,38px) rotate(46deg) translate(-44px,-38px); }
+  91%  { transform: translate(44px,38px) rotate(36deg) translate(-44px,-38px); }
+  100% { transform: translate(44px,38px) rotate(40deg) translate(-44px,-38px); }
+}
+.gate__shackle { transform-box: view-box; }
+.gate.is-unlocked .gate__shackle {
+  transform: translate(44px, 38px) rotate(40deg) translate(-44px, -38px);
+  animation: shackleOpen 860ms linear both;
+}
 .gate.is-zooming {
   transform: scale(2.7); opacity: 0; filter: blur(7px); pointer-events: none;
   transition: transform 1150ms cubic-bezier(0.66,0,0.84,0), opacity 1000ms ease-in, filter 1000ms ease-in;
@@ -534,5 +545,6 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   .gate__grain { animation: none; }
   .gate.is-zooming { transition: opacity 240ms ease; transform: none; filter: none; }
   .gate__shackle { transition: none; }
+  .gate.is-unlocked .gate__shackle { animation: none; }
   .gate.is-locked .gate__lock, .gate.is-unlocked .gate__lock { animation: none; }
 }
