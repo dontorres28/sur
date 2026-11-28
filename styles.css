@@ -516,7 +516,14 @@ html.gate-open, html.gate-open body { overflow: hidden; }
 .gate__counter { display: flex; align-items: flex-start; font-weight: 900; font-size: clamp(4.5rem, 16vw, 13rem); line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #f2eee6; text-shadow: 0 2px 40px rgba(0,0,0,0.5); }
 .gate__counter b { font-weight: 700; font-size: 0.3em; margin: 0.3em 0 0 0.08em; opacity: 0.7; }
 .gate__lock { display: none; width: clamp(66px, 11vw, 104px); height: auto; color: #f2eee6; filter: drop-shadow(0 6px 30px rgba(0,0,0,0.5)); }
-.gate__shackle { transform-box: view-box; transition: transform 540ms var(--ease-out); }
+/* Lock materializes (HIG: from scale 0.82, never from nothing) */
+@keyframes lockIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+/* Completion pop on unlock (status feedback) */
+@keyframes lockPop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.gate.is-locked .gate__lock { display: block; animation: lockIn 360ms var(--ease-out) both; }
+.gate.is-unlocked .gate__lock { animation: lockPop 440ms var(--ease-out); }
+/* Shackle springs open with a slight overshoot (HIG: momentum interactions get bounce) */
+.gate__shackle { transform-box: view-box; transition: transform 560ms cubic-bezier(0.34, 1.46, 0.5, 1); }
 /* pivot baked in around the right hinge (44,38) so it works without transform-origin */
 .gate.is-unlocked .gate__shackle { transform: translate(44px, 38px) rotate(40deg) translate(-44px, -38px); }
 .gate.is-zooming {
@@ -527,4 +534,5 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   .gate__grain { animation: none; }
   .gate.is-zooming { transition: opacity 240ms ease; transform: none; filter: none; }
   .gate__shackle { transition: none; }
+  .gate.is-locked .gate__lock, .gate.is-unlocked .gate__lock { animation: none; }
 }

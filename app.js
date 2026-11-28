@@ -313,10 +313,10 @@ function endGate() {
 }
 function unlock() {
   $("#gateCounter").style.display = "none";
-  $("#gateLock").style.display = "block";
+  gate.classList.add("is-locked");                 // lock materializes
   if (prefersReduce) { gate.classList.add("is-unlocked"); endGate(); return; }
-  setTimeout(() => gate.classList.add("is-unlocked"), 420);   // shackle lifts
-  setTimeout(endGate, 1180);                                   // then zoom in
+  setTimeout(() => gate.classList.add("is-unlocked"), 520);   // shackle springs open + pop
+  setTimeout(endGate, 1360);                                   // then zoom in
 }
 function runGate() {
   document.documentElement.classList.add("gate-open");
