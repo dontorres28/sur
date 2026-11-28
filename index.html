@@ -17,30 +17,21 @@
 
 <div class="grain" aria-hidden="true"></div>
 
-<!-- Club entry gate -->
-<section class="gate" id="gate" aria-label="Enter SUR">
-  <div class="gate__wash" aria-hidden="true"></div>
-  <img class="gate__mono" src="assets/monogram-black.png" alt="" aria-hidden="true" />
-  <!-- Drop a brand film at assets/intro.mp4 to play it here; the aurora shows until then.
-  <video class="gate__video" autoplay muted loop playsinline><source src="assets/intro.mp4" type="video/mp4"></video> -->
-  <div class="gate__top">
-    <span class="wordmark"><img class="wordmark__img" src="assets/wordmark-black.png" alt="SUR." /></span>
-    <span class="gate__loc">Est. 34.6&deg;S &middot; Por invitaci&oacute;n</span>
-  </div>
-  <div class="gate__center">
-    <p class="gate__eyebrow">SUR Society &middot; Members of the South</p>
-    <h1 class="gate__title" data-split>Para<br />el Sur.</h1>
-    <p class="gate__sub">A members' house for those who move south. Premium apparel, by invitation only.</p>
-  </div>
-  <div class="gate__bottom">
-    <button class="gate__enter" id="enterBtn" disabled>
-      <span>Enter</span>
-      <svg viewBox="0 0 24 10" aria-hidden="true" width="34"><path d="M0 5h22M18 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
-    <div class="gate__loader" id="gateLoader">
-      <span class="gate__count"><i id="gateCount">0</i>&thinsp;/&thinsp;100</span>
-      <span class="gate__bar"><i id="gateBar"></i></span>
-    </div>
+<!-- Intro gate: B&W grainy film, 0-100% counter, then a lock opens and zooms in -->
+<section class="gate" id="gate" aria-label="Entering SUR">
+  <video class="gate__video" id="gateVideo" autoplay muted playsinline preload="auto">
+    <source src="assets/intro.mp4" type="video/mp4" />
+  </video>
+  <div class="gate__grain" aria-hidden="true"></div>
+  <span class="wordmark gate__wordmark"><img class="wordmark__img" src="assets/wordmark-white.png" alt="SUR." /></span>
+  <div class="gate__hud">
+    <div class="gate__counter" id="gateCounter"><i id="gateNum">0</i><b>%</b></div>
+    <svg class="gate__lock" id="gateLock" viewBox="0 0 64 82" aria-hidden="true">
+      <path class="gate__shackle" d="M20 38 V26 a12 12 0 0 1 24 0 V38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+      <rect x="12" y="38" width="40" height="36" rx="8" fill="currentColor" />
+      <circle cx="32" cy="53" r="5" fill="#0a0c0f" />
+      <rect x="29.6" y="55" width="4.8" height="10" rx="2.4" fill="#0a0c0f" />
+    </svg>
   </div>
 </section>
 
@@ -66,7 +57,6 @@
   <section class="hero">
     <div class="hero__wash" aria-hidden="true"></div>
     <div class="hero__inner">
-      <p class="eyebrow">Identity &amp; Product &middot; 34.6&deg;S 70.7&deg;W</p>
       <h1 class="hero__title" data-split>Para<br />el Sur.</h1>
       <p class="hero__lead">Premium athletic and outdoor apparel from the South. Understated, technical, built to be used.</p>
       <div class="hero__cta">
@@ -74,16 +64,7 @@
         <a class="btn btn--ghost" href="#departments">Explore departments</a>
       </div>
     </div>
-    <div class="hero__scroll" aria-hidden="true">Scroll</div>
   </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Para el Sur</span><span class="sep">&mdash;</span><span>Outdoor</span><span class="sep">&mdash;</span><span>Performance</span><span class="sep">&mdash;</span><span>Club</span><span class="sep">&mdash;</span><span>34.6&deg;S 70.7&deg;W</span><span class="sep">&mdash;</span>
-      <span>Para el Sur</span><span class="sep">&mdash;</span><span>Outdoor</span><span class="sep">&mdash;</span><span>Performance</span><span class="sep">&mdash;</span><span>Club</span><span class="sep">&mdash;</span><span>34.6&deg;S 70.7&deg;W</span><span class="sep">&mdash;</span>
-    </div>
-  </div>
 
   <!-- DEPARTMENTS — one idea: three worlds -->
   <section class="depts section" id="departments">

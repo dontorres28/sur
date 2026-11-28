@@ -301,32 +301,36 @@ updateBadge();
    ====================================================================== */
 const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Gate */
+/* Gate: 8s B&W film with a 0–100% counter, then a lock opens and zooms in */
 const gate = $("#gate");
-function finishLoader() {
-  $("#gateLoader").classList.add("done");
-  const b = $("#enterBtn"); b.disabled = false; b.classList.add("ready");
-}
-function enterClub() {
-  if (gate.classList.contains("is-leaving")) return;
-  try { sessionStorage.setItem("sur_entered", "1"); } catch {}
-  gate.classList.add("is-leaving");
+const GATE_MS = 8000;
+
+function endGate() {
+  gate.classList.add("is-zooming");
   document.documentElement.classList.remove("gate-open");
-  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 320 : 1150);
+  try { sessionStorage.setItem("sur_entered", "1"); } catch {}
+  setTimeout(() => { gate.style.display = "none"; }, prefersReduce ? 200 : 1200);
+}
+function unlock() {
+  $("#gateCounter").style.display = "none";
+  $("#gateLock").style.display = "block";
+  if (prefersReduce) { gate.classList.add("is-unlocked"); endGate(); return; }
+  setTimeout(() => gate.classList.add("is-unlocked"), 420);   // shackle lifts
+  setTimeout(endGate, 1180);                                   // then zoom in
 }
 function runGate() {
   document.documentElement.classList.add("gate-open");
-  $("#enterBtn").addEventListener("click", enterClub);
-  if (!prefersReduce) requestAnimationFrame(() => $(".gate__title").classList.add("in"));
-  if (prefersReduce) { $("#gateCount").textContent = "100"; $("#gateBar").style.transform = "scaleX(1)"; finishLoader(); return; }
-  let n = 0;
-  const bar = $("#gateBar"), cnt = $("#gateCount");
-  const t = setInterval(() => {
-    n = Math.min(100, n + Math.random() * 9 + 4);
-    cnt.textContent = Math.floor(n);
-    bar.style.transform = `scaleX(${n / 100})`;
-    if (n >= 100) { clearInterval(t); setTimeout(finishLoader, 180); }
-  }, 72);
+  const num = $("#gateNum"), v = $("#gateVideo");
+  if (v) v.play().catch(() => {});
+  if (prefersReduce) { num.textContent = "100"; unlock(); return; }
+  let start = null;
+  const tick = (t) => {
+    if (start === null) start = t;
+    const p = Math.min(1, (t - start) / GATE_MS);
+    num.textContent = Math.round(p * 100);
+    if (p < 1) requestAnimationFrame(tick); else unlock();
+  };
+  requestAnimationFrame(tick);
 }
 let entered = false;
 try { entered = !!sessionStorage.getItem("sur_entered"); } catch {}
